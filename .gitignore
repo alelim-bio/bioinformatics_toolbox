@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# outputs from running the scripts locally
+*.tsv
+*.csv
+*.fa
+*.fasta
+*.fasta.gz
+!tests/data/**

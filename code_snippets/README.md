@@ -1,28 +1,11 @@
-# Code Snippets
+# Code snippets
 
-Welcome to the Code Snippets section of the Bioinformatics Toolbox repository! Here you'll find a collection of small, easy-to-use code snippets that can assist you in various bioinformatics tasks. These snippets cover a range of programming languages commonly used in bioinformatics, such as Bash, Python, and R.
+Short shell commands for recurring tasks.
 
-## Bash Snippets
+| Snippet | Task |
+|---|---|
+| [Counting FASTA records](bash/contig-counting.md) | Number of sequences (contigs, transcripts) in a FASTA file |
+| [GFF3 to BED](bash/gff3-to-bed.md) | Convert GFF3 features to BED, with the coordinate shift handled |
+| [SLURM headers](bash/slurm_headers.md) | `#SBATCH` headers for the Pete (OSU) and Bridges-2 (PSC) clusters |
 
-- [Snippet 1: Contig Counting](bash/contig-counting.md)
-- [Snippet 2: Contig Mapping between Two Files](bash/contig-mapping.md)
-- [Snippet 3: Converting GFF3 Files to BED Files](bash/gff3-to-bed.md)
-- [Snippet 4: SLURM Headers](bash/slurm_headers.md)
-
-## Python Snippets
-
-- [Snippet 1: Contig Counting](python/contig-counting.md)
-- [Snippet 2: Contig Mapping between Two Files](python/contig-mapping.md)
-- [Snippet 3: Converting GFF3 Files to BED Files](python/gff3-to-bed.md)
-
-## R Snippets
-
-- [Snippet 1: Contig Counting](r/contig-counting.md)
-- [Snippet 2: Contig Mapping between Two Files](r/contig-mapping.md)
-- [Snippet 3: Converting GFF3 Files to BED Files](r/gff3-to-bed.md)
-
-Feel free to explore the code snippets and click on the links to access the detailed explanations and examples for each snippet.
-
-If you have any code snippets that you would like to contribute, please feel free to submit a pull request. Contributions from the community are highly appreciated!
-
-[Back to Table of Contents](README.md#table-of-contents)
+[Back to the main README](../README.md)

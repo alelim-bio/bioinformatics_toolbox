@@ -1,39 +1,43 @@
 # Bioinformatics Toolbox
 
-Welcome to the Bioinformatics Toolbox repository! This repository is a collection of tutorials, code snippets, and knowledge insights that I've found helpful during my tenure as a bioinformatics researcher. The aim of this repository is to provide a resource for fellow bioinformaticians to learn and apply various techniques in the field.
+[![CI](https://github.com/alelim-bio/bioinformatics_toolbox/actions/workflows/ci.yml/badge.svg)](https://github.com/alelim-bio/bioinformatics_toolbox/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## Contents
+Standalone scripts and short tutorials for tasks I run into repeatedly: the coding effect of RNA editing sites, metagene profiles of transcript features, volcano plots from DESeq2, bulk UniProt downloads, and shell one-liners.
 
-The repository is organized into the following sections:
+[Leer en español](README.es.md)
 
-- [Tutorials](./tutorials): In this section, you'll find step-by-step tutorials covering a range of bioinformatics topics. These tutorials are designed to provide a hands-on approach to understanding key concepts and techniques.
+## Scripts
 
-- [Code Snippets](./code_snippets): This section contains small, reusable code snippets that address specific bioinformatics tasks or challenges. These snippets are meant to serve as building blocks for your own projects or as quick references for common bioinformatics operations.
+| Script | What it does | Tutorial |
+|---|---|---|
+| [`classify_codon_edits.py`](scripts/classify_codon_edits.py) | Codon, amino-acid and Sequence Ontology consequence of A-to-I (or any single-base) edits on transcripts | [RNA editing consequences](tutorials/Variant_classification.md) |
+| [`metagene_profile.py`](scripts/metagene_profile.py) | Places transcript sites on a 5' UTR / CDS / 3' UTR metagene and plots their density | [Metagene profiles](tutorials/Profile_plots.md) |
+| [`volcano_plot.py`](scripts/volcano_plot.py) | Volcano plot from a DESeq2 results table | [Volcano plots](tutorials/Volcano_plot.md) |
+| [`uniprot_download.py`](scripts/uniprot_download.py) | Downloads every UniProtKB entry matching a query via the REST API's cursor pagination | [UniProt downloads](tutorials/uniprot_pagination.md) |
 
-- [Knowledge Insights](./knowledge_insights): Here, you'll find concise explanations, tips, and insights on various bioinformatics topics. These insights are aimed at enhancing your understanding of key principles and facilitating your bioinformatics research.
+Each script declares its own dependencies inline ([PEP 723](https://peps.python.org/pep-0723/)), so with [uv](https://docs.astral.sh/uv/) one command runs it in an isolated environment:
 
-## How to Use
+```bash
+uv run scripts/volcano_plot.py results_deseq2.csv -o volcano.png --title "KO vs WT"
+```
 
-Feel free to explore the repository and make use of the content provided. Here are some ways you can utilize this resource:
+Run any script with `--help` for its inputs. Without uv, `pip install matplotlib numpy pandas requests` covers all four.
 
-- **Tutorials**: Follow the tutorials to learn specific bioinformatics techniques or workflows. Each tutorial is accompanied by code examples and explanations to help you understand the concepts better.
+## Snippets
 
-- **Code Snippets**: Browse through the code snippets to find solutions for specific bioinformatics tasks. These snippets can be directly incorporated into your own projects or serve as a reference for similar tasks you encounter.
+Shell one-liners live in [`code_snippets/`](code_snippets/README.md): counting FASTA records, GFF3 to BED conversion, and SLURM headers for the clusters I have used.
 
-- **Knowledge Insights**: Gain insights and deepen your understanding of bioinformatics topics through concise explanations and tips provided in the knowledge insights section. Use this section as a quick reference or to clarify any doubts you may have.
+## Development
 
-## Contributions
+```bash
+uv sync            # create .venv from uv.lock
+uv run pytest      # tests in tests/
+uv run ruff check . && uv run ruff format --check .
+```
 
-Contributions to this repository are welcome! If you have a tutorial, code snippet, or knowledge insight that you would like to share, feel free to submit a pull request. Please ensure that your contribution aligns with the overall focus of this repository and provides value to the bioinformatics community.
+CI runs the same checks on Python 3.10 and 3.13, plus an offline check that every relative link in the Markdown resolves.
 
 ## License
 
-This repository is licensed under the MIT License. Feel free to use the content for educational and non-commercial purposes.
-
-## Feedback and Contact
-
-I hope you find this repository helpful. If you have any questions, suggestions, or feedback, please feel free to contact me. I'm open to improving this resource based on your input.
-
-Happy coding and bioinformatics exploration!
-
-*[Alexander Lim]*
+[MIT](LICENSE). Use, modify and redistribute freely, including commercially, provided the copyright notice is kept.
